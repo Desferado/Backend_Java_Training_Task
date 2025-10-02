@@ -1,5 +1,8 @@
 package com.example.backendjavatrainingtask.controllers;
 
+import com.example.backendjavatrainingtask.DTO.CompanyDTO;
+import com.example.backendjavatrainingtask.DTO.UserDTO;
+import com.example.backendjavatrainingtask.mapper.CompanyMapper;
 import com.example.backendjavatrainingtask.models.Company;
 import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.services.UserServiceInterface;
@@ -34,26 +37,26 @@ public class UserController {
             responses = {
                     @ApiResponse(responseCode = "200", description = "Список всех пользователей",
                             content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    array = @ArraySchema(schema = @Schema(implementation = User.class))))
+                                    array = @ArraySchema(schema = @Schema(implementation = UserDTO.class))))
             })
 
     @GetMapping("/list")
-        public ResponseEntity<List<User>> getAllUsers() {
-            return ResponseEntity.ok(userService.getUsers());
+        public ResponseEntity<List<UserDTO>> getAllUsers() {
+            return ResponseEntity.ok(userService.getUsersDTO());
         }
     @Operation(
             summary = "Получение пользователя по ID",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Пользователь найден",
                             content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    schema = @Schema(implementation = User.class))),
+                                    schema = @Schema(implementation = UserDTO.class))),
                     @ApiResponse(responseCode = "404", description = "Пользователь не найден")}
     )
 
     @GetMapping("{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        Optional<User> user = userService.findUserById(id);
-        return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<UserDTO> getUserDTOById(@PathVariable Long id) {
+        Optional<UserDTO> userDTO = userService.findUserDTOById(id);
+        return userDTO.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @Operation(
@@ -63,18 +66,18 @@ public class UserController {
                             responseCode = "200",
                             description = "Пользователь найден",
                             content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    schema = @Schema(implementation = User.class))),
+                                    schema = @Schema(implementation = UserDTO.class))),
                     @ApiResponse(responseCode = "404", description = "Пользователь не найден")})
-    @GetMapping("/{firstName}/{secondName}")
-    public ResponseEntity<Company> getCompanyByUserFirstAndSecondName(
+    @GetMapping("/{firstName}/{lastName}")
+    public ResponseEntity<CompanyDTO> getCompanyDTOByUserFirstAndLastName(
             @Parameter(description = "Имя пользователя")
             @PathVariable String firstName,
             @Parameter(description = "Фамилия пользователя")
-            @PathVariable String secondName) {
-        Optional<Company> companyOpt = userService.findCompanyByFirstNameAndSecondName(firstName, secondName);
+            @PathVariable String lastName) {
+        Optional<CompanyDTO> companyOpt = userService.findCompanyDTOByFirstNameAndLastName(firstName, lastName);
         return companyOpt.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
-    }
+}
         @Operation(
                 summary = "Заведение пользователя в базу",
                 responses = {
@@ -82,13 +85,13 @@ public class UserController {
                                 responseCode = "200",
                                 description = "Пользователь внесен в базу",
                                 content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = User.class)
+                                        schema = @Schema(implementation = UserDTO.class)
                                 )
                         ), @ApiResponse(responseCode = "404", description = "Пользователь не найден")
                 })
         @PostMapping
-        public ResponseEntity <User> createUser(@RequestBody User User) {
-            return ResponseEntity.ok(userService.createUser(User));
+        public ResponseEntity <UserDTO> createUser(@RequestBody UserDTO userDTO) {
+            return ResponseEntity.ok(userService.createUserDTO(userDTO));
         }
         @Operation(
                 summary = "Изменение пользователя в базе",
@@ -97,17 +100,17 @@ public class UserController {
                                 responseCode = "200",
                                 description = "Измененеие пользователя в базе",
                                 content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = User.class)
+                                        schema = @Schema(implementation = UserDTO.class)
                                 )
                         )
                 })
         @PutMapping
-        public ResponseEntity <User> updateUser(@RequestBody User newUser) {
-            User User = userService.updateUser(newUser);
-            if (User == null) {
+        public ResponseEntity <UserDTO> updateUserDTO(@RequestBody UserDTO newUser) {
+            UserDTO userDTO = userService.updateUserDTO(newUser);
+            if (userDTO == null) {
                 return ResponseEntity.notFound().build();
             } else {
-                return ResponseEntity.ok(User);
+                return ResponseEntity.ok(userDTO);
             }
         }
         @Operation(
@@ -117,19 +120,19 @@ public class UserController {
                                 responseCode = "200",
                                 description = "Удаление пользователя из базы",
                                 content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = User.class)
+                                        schema = @Schema(implementation = UserDTO.class)
                                 )
                         )
                 })
         @DeleteMapping("{id}")
-        public ResponseEntity<Optional<User>> removeUser(
+        public ResponseEntity<Optional<UserDTO>> removeUserDTO(
                 @Parameter (description = "Удаление пользователя с данным id")
                 @RequestParam (required = false, name = "номер пользователя") Long id) {
-            Optional<User> User = userService.deleteUserById(id);
-            if (User.isEmpty()) {
+            Optional<UserDTO> userDTO = userService.deleteUserDTOById(id);
+            if (userDTO.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
             }
-            return ResponseEntity.ok(User);
+            return ResponseEntity.ok(userDTO);
         }
 
 

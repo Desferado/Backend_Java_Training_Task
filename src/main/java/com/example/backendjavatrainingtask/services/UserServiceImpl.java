@@ -1,12 +1,18 @@
 package com.example.backendjavatrainingtask.services;
 
+import com.example.backendjavatrainingtask.DTO.CompanyDTO;
+import com.example.backendjavatrainingtask.DTO.UserDTO;
+import com.example.backendjavatrainingtask.mapper.CompanyMapper;
+import com.example.backendjavatrainingtask.mapper.UserMapper;
 import com.example.backendjavatrainingtask.models.Company;
 import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -20,41 +26,48 @@ public class UserServiceImpl implements UserServiceInterface{
     }
 
     @Override
-    public List<User> getUsers() {
-        return userRepository.findAll();
+    public List<UserDTO> getUsersDTO() {
+        return userRepository.findAll()
+                .stream()
+                .map(UserMapper.INSTANCE::toUserDTO)
+                .collect(Collectors.toList());
     }
-    @Override
-    public Optional<User> findUserById(Long id) {
-        return userRepository.findById(id);
-    }
-
-
-    public Optional<Company> findCompanyByFirstNameAndSecondName(String firstName, String secondName) {
-        Optional<User> optionalUser = userRepository.findUserByFirstNameAndSecondName(firstName, secondName);
-        return optionalUser.flatMap(user -> Optional.ofNullable(companyServiceInterface.findCompanyById(user.getCompany().getId())));
-    }
-
 
     @Override
-    public User createUser(User user) {
-        return userRepository.save(user);
+    public Optional<UserDTO> findUserDTOById(Long id) {
+        return Optional.ofNullable(UserMapper.INSTANCE.toUserDTO(userRepository.findUserById(id)));
+    }
+
+
+    public Optional<CompanyDTO> findCompanyDTOByFirstNameAndLastName(String firstName, String lastName) {
+        Optional<User> optionalUser = userRepository.findUserByFirstNameAndLastName(firstName, lastName);
+        return optionalUser.flatMap(user ->
+                Optional.ofNullable(companyServiceInterface.findCompanyById(user.getCompany().getId()))
+                        .map(CompanyMapper.INSTANCE::toCompanyDTO)
+        );
+    }
+
+    @Override
+    public UserDTO createUserDTO (UserDTO userDTO) {
+      User user = userRepository.save(UserMapper.INSTANCE.UserDTOToUser(userDTO));
+        return UserMapper.INSTANCE.toUserDTO(user);
     }
     @Override
-    public User updateUser(User user) {
-        if (findUserById(user.getId()).isEmpty()) {
+    public UserDTO updateUserDTO (UserDTO userDTO) {
+        if (findUserDTOById(userDTO.getId()).isEmpty()) {
             return null;
         } else {
-            return userRepository.save(user);
+            return createUserDTO(userDTO);
         }
     }
 @Override
-    public Optional<User> deleteUserById(Long id) {
-        Optional<User> user = findUserById(id);
-        if (user.isEmpty()) {
+    public Optional<UserDTO> deleteUserDTOById(Long id) {
+         Optional<UserDTO> userDTO = findUserDTOById(id);
+        if (userDTO.isEmpty()) {
             return Optional.empty();
         } else {
             userRepository.deleteUserById(id);
-            return user;
+            return userDTO;
         }
     }
 }

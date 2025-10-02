@@ -1,5 +1,7 @@
 package com.example.backendjavatrainingtask.services;
 
+import com.example.backendjavatrainingtask.DTO.CompanyDTO;
+import com.example.backendjavatrainingtask.DTO.UserDTO;
 import com.example.backendjavatrainingtask.models.Company;
 import com.example.backendjavatrainingtask.models.User;
 
@@ -9,18 +11,18 @@ import java.util.Optional;
 
 public interface UserServiceInterface {
 
-    default User createUser(User user) {
-        return user;
+    default UserDTO createUserDTO(UserDTO userDTO) {
+        return userDTO;
     }
-   default User updateUser(User newUser) {
-    return newUser; }
+   default UserDTO updateUserDTO(UserDTO newUserDTO) {
+    return newUserDTO; }
 
-    default Optional<User> deleteUserById(Long id) {
-    return null;}
+    default Optional<UserDTO> deleteUserDTOById(Long id) {
+    return Optional.empty();}
 
-     List<User> getUsers();
+     List<UserDTO> getUsersDTO();
 
-    Optional<User> findUserById(Long id);
-    Optional<Company> findCompanyByFirstNameAndSecondName(String firstName, String secondName);
+    Optional<UserDTO> findUserDTOById(Long id);
+    Optional<CompanyDTO> findCompanyDTOByFirstNameAndLastName(String firstName, String lastName);
 
 }

@@ -28,9 +28,10 @@ public class CompanyServiceImpl implements CompanyServiceInterface{
 
     @Override
     public Optional<List<User>> findUsersByNameCompany(String name) {
-        Optional<Company> company = companyRepository.findCompanyByName(name);
-        return company.flatMap(company1 -> Optional.ofNullable(company1.getUserList()));
+        return companyRepository.findCompanyByName(name)
+                .map(Company::getUserList);
     }
+
 
 
     @Override

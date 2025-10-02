@@ -15,7 +15,7 @@ private Long id;
 @Column
 private String firstName;
 @Column
-private String secondName;
+private String lastName;
 @Column
 private String phone;
 
@@ -47,12 +47,12 @@ private Company company;
         firstName = firstName;
     }
 
-    public String getSecondName() {
-        return secondName;
+    public String getlastName() {
+        return lastName;
     }
 
-    public void setSecondName(String secondName) {
-        secondName = secondName;
+    public void setlastName(String lastName) {
+        lastName = lastName;
     }
 
     public String getPhone() {
@@ -68,12 +68,12 @@ private Company company;
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
-        return Objects.equals(id, user.id) && Objects.equals(firstName, user.firstName) && Objects.equals(secondName, user.secondName) && Objects.equals(phone, user.phone) && Objects.equals(company, user.company);
+        return Objects.equals(id, user.id) && Objects.equals(firstName, user.firstName) && Objects.equals(lastName, user.lastName) && Objects.equals(phone, user.phone) && Objects.equals(company, user.company);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, firstName, secondName, phone, company);
+        return Objects.hash(id, firstName, lastName, phone, company);
     }
 
     @Override
@@ -81,7 +81,7 @@ private Company company;
         return "User{" +
                 "id=" + id +
                 ", FirstName='" + firstName + '\'' +
-                ", SecondName='" + secondName + '\'' +
+                ", lastName='" + lastName + '\'' +
                 ", phone=" + phone +
                 ", company=" + company +
                 '}';
