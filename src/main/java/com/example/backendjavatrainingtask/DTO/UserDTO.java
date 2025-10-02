@@ -2,20 +2,25 @@ package com.example.backendjavatrainingtask.DTO;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModelProperty;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.Objects;
 
 public class UserDTO {
         @JsonProperty("id")
+        @NotNull
         private Long id;
 
         @JsonProperty("firstName")
+        @NotNull
         private String firstName;
 
         @JsonProperty("lastName")
+        @NotNull
         private String lastName;
 
         @JsonProperty("phone")
+        @NotNull
         private String phone;
 
         public UserDTO id(Long id) {

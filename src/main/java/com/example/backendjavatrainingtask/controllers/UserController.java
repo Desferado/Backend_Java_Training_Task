@@ -2,9 +2,7 @@ package com.example.backendjavatrainingtask.controllers;
 
 import com.example.backendjavatrainingtask.DTO.CompanyDTO;
 import com.example.backendjavatrainingtask.DTO.UserDTO;
-import com.example.backendjavatrainingtask.mapper.CompanyMapper;
-import com.example.backendjavatrainingtask.models.Company;
-import com.example.backendjavatrainingtask.models.User;
+import com.example.backendjavatrainingtask.services.UserServiceImpl;
 import com.example.backendjavatrainingtask.services.UserServiceInterface;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -28,8 +26,8 @@ public class UserController {
             * В контроллере прописана логика работы с пользователями: Добавление, удаление,
             * редактирование, получение всего списка.
   */
-        private final UserServiceInterface userService;
-        public UserController(UserServiceInterface userService) {
+        private final UserServiceImpl userService;
+        public UserController(UserServiceImpl userService) {
             this.userService = userService;
         }
     @Operation(
@@ -41,7 +39,7 @@ public class UserController {
             })
 
     @GetMapping("/list")
-        public ResponseEntity<List<UserDTO>> getAllUsers() {
+        public ResponseEntity<List<UserDTO>> getAllUsersDTO() {
             return ResponseEntity.ok(userService.getUsersDTO());
         }
     @Operation(

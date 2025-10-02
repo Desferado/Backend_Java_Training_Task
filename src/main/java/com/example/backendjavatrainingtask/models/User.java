@@ -1,6 +1,7 @@
 package com.example.backendjavatrainingtask.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.NoArgsConstructor;
 
 import java.util.Objects;
@@ -11,16 +12,20 @@ import java.util.Objects;
 public class User {
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
+@NotNull
 private Long id;
 @Column
+@NotNull
 private String firstName;
 @Column
+@NotNull
 private String lastName;
 @Column
+@NotNull
 private String phone;
 
 @ManyToOne
-@JoinColumn(name = "company_id", nullable = false)
+@JoinColumn(name = "id_company", nullable = false)
 private Company company;
 
     public Company getCompany() {

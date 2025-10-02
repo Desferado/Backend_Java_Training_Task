@@ -1,11 +1,16 @@
 package com.example.backendjavatrainingtask.services;
 
+import com.example.backendjavatrainingtask.DTO.CompanyDTO;
+import com.example.backendjavatrainingtask.DTO.UserDTO;
+import com.example.backendjavatrainingtask.mapper.CompanyMapper;
+import com.example.backendjavatrainingtask.mapper.UserMapper;
 import com.example.backendjavatrainingtask.models.Company;
 import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.repositories.CompanyRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class CompanyServiceImpl implements CompanyServiceInterface{
@@ -16,50 +21,59 @@ public class CompanyServiceImpl implements CompanyServiceInterface{
     }
 
     @Override
-    public List<Company> getCompanies() {
+    public List<CompanyDTO> getCompaniesDTO() {
         companyRepository.findAll();
-        return companyRepository.findAll();
+        return companyRepository.findAll()
+                .stream()
+                .map(CompanyMapper.INSTANCE::toCompanyDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public Company findCompanyById(Long id) {
-        return companyRepository.findCompanyById(id).orElse(null);
+    public CompanyDTO findCompanyDTOById(Long id) {
+        return CompanyMapper.INSTANCE.toCompanyDTO(companyRepository.findCompanyById(id).orElse(null));
     }
 
     @Override
-    public Optional<List<User>> findUsersByNameCompany(String name) {
-        return companyRepository.findCompanyByName(name)
-                .map(Company::getUserList);
+    public Optional<List<UserDTO>> findUsersByNameCompany(String name) {
+          return companyRepository.findCompanyByName(name)
+                .map(company -> company.getUserList()
+                        .stream()
+                        .map(UserMapper.INSTANCE::toUserDTO) // Применяем преобразование
+                        .collect(Collectors.toList()));
     }
 
 
 
+
     @Override
-    public Company createCompany(Company company) {
-        return companyRepository.save(company);
+    public Optional<CompanyDTO> createCompanyDTO(CompanyDTO companyDTO) {
+        Company company = companyRepository.save(CompanyMapper.INSTANCE.CompanyDTOToCompany(companyDTO));
+        return Optional.ofNullable(CompanyMapper.INSTANCE.toCompanyDTO(company));
     }
 
     @Override
-    public Optional<Company> findCompanyByName(String name) {
-        return companyRepository.findCompanyByName(name);
+    public Optional<CompanyDTO> findCompanyDTOByName(String name) {
+        Optional<Company> company = companyRepository.findCompanyByName(name);
+        return company.map(CompanyMapper.INSTANCE::toCompanyDTO);
     }
 
     @Override
-    public Company updateCompany(Company company) {
-        if (findCompanyById(company.getId()) == null) {
-            return null;
+    public Optional<CompanyDTO> updateCompanyDTO(CompanyDTO companyDTO) {
+        if (findCompanyDTOById(companyDTO.getId()) == null) {
+            return Optional.empty();
         } else {
-            return companyRepository.save(company);
+            return createCompanyDTO(companyDTO);
         }
     }
     @Override
-    public Company deleteCompanyById(Long id) {
-        Company company = findCompanyById(id);
-        if (company == null) {
+    public CompanyDTO deleteCompanyDTOById(Long id) {
+        CompanyDTO companyDTO = findCompanyDTOById(id);
+        if (companyDTO == null) {
             return null;
         } else {
             companyRepository.deleteCompanyById(id);
-            return company;
+            return companyDTO;
         }
     }
 }

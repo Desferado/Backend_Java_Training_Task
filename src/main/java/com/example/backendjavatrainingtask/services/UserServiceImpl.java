@@ -41,11 +41,14 @@ public class UserServiceImpl implements UserServiceInterface{
 
     public Optional<CompanyDTO> findCompanyDTOByFirstNameAndLastName(String firstName, String lastName) {
         Optional<User> optionalUser = userRepository.findUserByFirstNameAndLastName(firstName, lastName);
-        return optionalUser.flatMap(user ->
-                Optional.ofNullable(companyServiceInterface.findCompanyById(user.getCompany().getId()))
-                        .map(CompanyMapper.INSTANCE::toCompanyDTO)
-        );
+        if (optionalUser.isPresent()) {
+            Long companyId = optionalUser.get().getCompany().getId();
+            return Optional.ofNullable(companyServiceInterface.findCompanyDTOById(companyId));
+        } else {
+            return Optional.empty();
+        }
     }
+
 
     @Override
     public UserDTO createUserDTO (UserDTO userDTO) {

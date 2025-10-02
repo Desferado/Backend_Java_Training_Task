@@ -1,6 +1,8 @@
 package com.example.backendjavatrainingtask.controllers;
 
 
+import com.example.backendjavatrainingtask.DTO.CompanyDTO;
+import com.example.backendjavatrainingtask.DTO.UserDTO;
 import com.example.backendjavatrainingtask.models.Company;
 import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.services.CompanyServiceInterface;
@@ -42,8 +44,8 @@ public class CompanyController {
                     )
             })
     @GetMapping("/list")
-    public ResponseEntity<List<Company>> getAllCompanies() {
-        return ResponseEntity.ok(companyService.getCompanies());
+    public ResponseEntity<List<CompanyDTO>> getAllCompanies() {
+        return ResponseEntity.ok(companyService.getCompaniesDTO());
     }
     @Operation(
             summary = "Поиск компании по id",
@@ -56,10 +58,10 @@ public class CompanyController {
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
     @GetMapping("{id}")
-    public ResponseEntity <Company> getCompanyById(
+    public ResponseEntity <CompanyDTO> getCompanyById(
             @Parameter(description = "Поиск компании с данным id")
             @RequestParam(required = true, name = "номер компании") Long id) {
-        Company company = companyService.findCompanyById(id);
+        CompanyDTO company = companyService.findCompanyDTOById(id);
         if (company == null) {
             return ResponseEntity.notFound().build();
         } else {
@@ -77,10 +79,10 @@ public class CompanyController {
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
     @GetMapping("{name}")
-    public ResponseEntity<Optional<List<User>>> getListUsersByCompanyName(
+    public ResponseEntity<Optional<List<UserDTO>>> getListUsersByCompanyName(
             @Parameter(description = "Название компании")
             @PathVariable String name) {
-        Optional<List<User>> userList = companyService.findUsersByNameCompany(name);
+        Optional<List<UserDTO>> userList = companyService.findUsersByNameCompany(name);
         if (userList.isEmpty()) {
             return ResponseEntity.notFound().build();
         } else {
@@ -100,8 +102,8 @@ public class CompanyController {
                     ), @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
     @PostMapping
-    public ResponseEntity <Company> createCompany(@RequestBody Company company) {
-        return ResponseEntity.ok(companyService.createCompany(company));
+    public ResponseEntity<Optional<CompanyDTO>> createCompany(@RequestBody CompanyDTO companyDTO) {
+        return ResponseEntity.ok(companyService.createCompanyDTO(companyDTO));
     }
     @Operation(
             summary = "Изменение компании в базе",
@@ -115,9 +117,9 @@ public class CompanyController {
                     )
             })
     @PutMapping
-    public ResponseEntity <Company> updateCompany(@RequestBody Company newCompany) {
-        Company company = companyService.updateCompany(newCompany);
-        if (company == null) {
+    public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(@RequestBody CompanyDTO newCompany) {
+        Optional<CompanyDTO> company = companyService.updateCompanyDTO(newCompany);
+        if (company.isEmpty()) {
             return ResponseEntity.notFound().build();
         } else {
             return ResponseEntity.ok(company);
@@ -135,14 +137,14 @@ public class CompanyController {
                     )
             })
     @DeleteMapping("{id}")
-    public ResponseEntity <Company> removeCompany(
+    public ResponseEntity <CompanyDTO> removeCompany(
             @Parameter (description = "Удаление компании с данным id")
             @RequestParam (required = false, name = "номер компании") Long id) {
-        Company company = companyService.deleteCompanyById(id);
-        if (company == null) {
+        CompanyDTO companyDTO = companyService.deleteCompanyDTOById(id);
+        if (companyDTO == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
-        return ResponseEntity.ok(company);
+        return ResponseEntity.ok(companyDTO);
     }
 
 
