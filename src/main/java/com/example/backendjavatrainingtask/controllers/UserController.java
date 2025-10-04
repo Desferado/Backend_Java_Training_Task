@@ -3,39 +3,38 @@ package com.example.backendjavatrainingtask.controllers;
 import com.example.backendjavatrainingtask.DTO.CompanyDTO;
 import com.example.backendjavatrainingtask.DTO.UserDTO;
 import com.example.backendjavatrainingtask.services.UserServiceImpl;
-import com.example.backendjavatrainingtask.services.UserServiceInterface;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.media.ArraySchema;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
-@RequestMapping("/user")
+@RequestMapping("/users")
 @RestController
+@Tag(name = "\uD83D\uDE4B Пользователи")
 public class UserController {
     /**
             * Класс User.
             * В контроллере прописана логика работы с пользователями: Добавление, удаление,
-            * редактирование, получение всего списка.
+            * редактирование, получение всего списка
   */
         private final UserServiceImpl userService;
         public UserController(UserServiceImpl userService) {
             this.userService = userService;
         }
     @Operation(
+            tags = "Пользователи",
             summary = "Получение списка всех пользователей",
             responses = {
-                    @ApiResponse(responseCode = "200", description = "Список всех пользователей",
-                            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    array = @ArraySchema(schema = @Schema(implementation = UserDTO.class))))
+                    @ApiResponse(responseCode = "200", description = "Список всех пользователей"),
+                    @ApiResponse(responseCode = "404", description = "Пользователи не найдены"),
+                    @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")
+
             })
 
     @GetMapping("/list")
@@ -43,66 +42,55 @@ public class UserController {
             return ResponseEntity.ok(userService.getUsersDTO());
         }
     @Operation(
+            tags = "Пользователи",
             summary = "Получение пользователя по ID",
             responses = {
-                    @ApiResponse(responseCode = "200", description = "Пользователь найден",
-                            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    schema = @Schema(implementation = UserDTO.class))),
-                    @ApiResponse(responseCode = "404", description = "Пользователь не найден")}
+                    @ApiResponse(responseCode = "200", description = "Пользователь найден"),
+                    @ApiResponse(responseCode = "404", description = "Пользователь не найден"),
+                    @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")}
     )
 
     @GetMapping("{id}")
-    public ResponseEntity<UserDTO> getUserDTOById(@PathVariable Long id) {
+    public ResponseEntity<UserDTO> getUserDTOById(
+            @Parameter(description = "Идентификатор пользователя", required = true)
+            @PathVariable Long id) {
         Optional<UserDTO> userDTO = userService.findUserDTOById(id);
         return userDTO.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @Operation(
-            summary = "Поиск комапании по имени пользователя",
-            responses = {
-                    @ApiResponse(
-                            responseCode = "200",
-                            description = "Пользователь найден",
-                            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    schema = @Schema(implementation = UserDTO.class))),
-                    @ApiResponse(responseCode = "404", description = "Пользователь не найден")})
-    @GetMapping("/{firstName}/{lastName}")
+            tags = "Пользователи",
+            summary = "Поиск комапании по имени пользователя")
+    @GetMapping("/Name/{firstName}/{lastName}")
     public ResponseEntity<CompanyDTO> getCompanyDTOByUserFirstAndLastName(
-            @Parameter(description = "Имя пользователя")
+            @Parameter(description = "Имя пользователя", required = true)
             @PathVariable String firstName,
-            @Parameter(description = "Фамилия пользователя")
+            @Parameter(description = "Фамилия пользователя", required = true)
             @PathVariable String lastName) {
         Optional<CompanyDTO> companyOpt = userService.findCompanyDTOByFirstNameAndLastName(firstName, lastName);
         return companyOpt.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
 }
         @Operation(
+                tags = "Пользователи",
                 summary = "Заведение пользователя в базу",
                 responses = {
-                        @ApiResponse(
-                                responseCode = "200",
-                                description = "Пользователь внесен в базу",
-                                content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = UserDTO.class)
-                                )
-                        ), @ApiResponse(responseCode = "404", description = "Пользователь не найден")
+                        @ApiResponse(responseCode = "200", description = "Пользователь внесен"),
+                        @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")
                 })
         @PostMapping
         public ResponseEntity <UserDTO> createUser(@RequestBody UserDTO userDTO) {
             return ResponseEntity.ok(userService.createUserDTO(userDTO));
         }
         @Operation(
+                tags = "Пользователи",
                 summary = "Изменение пользователя в базе",
                 responses = {
-                        @ApiResponse(
-                                responseCode = "200",
-                                description = "Измененеие пользователя в базе",
-                                content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = UserDTO.class)
-                                )
-                        )
+                        @ApiResponse(responseCode = "200", description = "Изменение пользователя в базе"),
+                        @ApiResponse(responseCode = "404", description = "Пользователь не найден"),
+                        @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")
                 })
-        @PutMapping
+        @PatchMapping
         public ResponseEntity <UserDTO> updateUserDTO(@RequestBody UserDTO newUser) {
             UserDTO userDTO = userService.updateUserDTO(newUser);
             if (userDTO == null) {
@@ -112,15 +100,12 @@ public class UserController {
             }
         }
         @Operation(
+                tags = "Пользователи",
                 summary = "Удаление пользователя из базы",
                 responses = {
-                        @ApiResponse(
-                                responseCode = "200",
-                                description = "Удаление пользователя из базы",
-                                content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = UserDTO.class)
-                                )
-                        )
+                        @ApiResponse(responseCode = "200", description = "Пользователь удален из базы"),
+                        @ApiResponse(responseCode = "404", description = "Пользователь не найден"),
+                        @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")
                 })
         @DeleteMapping("{id}")
         public ResponseEntity<Optional<UserDTO>> removeUserDTO(

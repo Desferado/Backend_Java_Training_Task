@@ -121,15 +121,17 @@ public class UserDTO {
             return Objects.hash(id, firstName, lastName, phone);
         }
 
-        @Override
-        public String toString() {
-            return "UserDTO{" +
-                    "id=" + id +
-                    ", firstName='" + firstName + '\'' +
-                    ", lastName='" + lastName + '\'' +
-                    ", phone='" + phone + '\'' +
-                    '}';
-        }
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("class User {\n");
+        sb.append("    id: ").append(toIndentedString(id)).append("\n");
+        sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
+        sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
+        sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
+        sb.append("}");
+        return sb.toString();
+    }
 
         /**
          * Convert the given object to string with each line indented by 4 spaces

@@ -4,7 +4,6 @@ package com.example.backendjavatrainingtask.controllers;
 import com.example.backendjavatrainingtask.DTO.CompanyDTO;
 import com.example.backendjavatrainingtask.DTO.UserDTO;
 import com.example.backendjavatrainingtask.models.Company;
-import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.services.CompanyServiceInterface;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -12,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +20,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
-@RequestMapping("/company")
+@RequestMapping("/companies")
 @RestController
+@Tag(name = "\uD83D\uDE4B Компании")
 public class CompanyController {
     /**
      * Класс Company.
@@ -33,6 +34,7 @@ public class CompanyController {
         this.companyService = companyService;
     }
     @Operation(
+            tags = "Компании",
             summary = "Получение списка всех компаний",
             responses = {
                     @ApiResponse(
@@ -48,6 +50,7 @@ public class CompanyController {
         return ResponseEntity.ok(companyService.getCompaniesDTO());
     }
     @Operation(
+            tags = "Компании",
             summary = "Поиск компании по id",
             responses = {
                     @ApiResponse(
@@ -57,10 +60,10 @@ public class CompanyController {
                                     schema = @Schema(implementation = Company.class))),
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
-    @GetMapping("{id}")
+    @GetMapping("/ID/{id}")
     public ResponseEntity <CompanyDTO> getCompanyById(
             @Parameter(description = "Поиск компании с данным id")
-            @RequestParam(required = true, name = "номер компании") Long id) {
+            @RequestParam(name = "номер компании") Long id) {
         CompanyDTO company = companyService.findCompanyDTOById(id);
         if (company == null) {
             return ResponseEntity.notFound().build();
@@ -69,6 +72,7 @@ public class CompanyController {
         }
     }
     @Operation(
+            tags = "Компании",
             summary = "Получение списка пользователей компании по ее названию",
             responses = {
                     @ApiResponse(
@@ -78,7 +82,7 @@ public class CompanyController {
                                     schema = @Schema(implementation = Company.class))),
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
-    @GetMapping("{name}")
+    @GetMapping("/Name/{name}")
     public ResponseEntity<Optional<List<UserDTO>>> getListUsersByCompanyName(
             @Parameter(description = "Название компании")
             @PathVariable String name) {
@@ -91,6 +95,7 @@ public class CompanyController {
     }
 
     @Operation(
+            tags = "Компании",
             summary = "Заведение компании в базу",
             responses = {
                     @ApiResponse(
@@ -106,6 +111,7 @@ public class CompanyController {
         return ResponseEntity.ok(companyService.createCompanyDTO(companyDTO));
     }
     @Operation(
+            tags = "Компании",
             summary = "Изменение компании в базе",
             responses = {
                     @ApiResponse(
@@ -116,7 +122,7 @@ public class CompanyController {
                             )
                     )
             })
-    @PutMapping
+    @PatchMapping
     public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(@RequestBody CompanyDTO newCompany) {
         Optional<CompanyDTO> company = companyService.updateCompanyDTO(newCompany);
         if (company.isEmpty()) {
@@ -126,6 +132,7 @@ public class CompanyController {
         }
     }
     @Operation(
+            tags = "Компании",
             summary = "Удаление компании из базы",
             responses = {
                     @ApiResponse(

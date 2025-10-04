@@ -3,7 +3,6 @@ package com.example.backendjavatrainingtask.models;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.NoArgsConstructor;
-
 import java.util.Objects;
 
 @Entity
@@ -15,17 +14,14 @@ public class User {
 @NotNull
 private Long id;
 @Column
-@NotNull
 private String firstName;
 @Column
-@NotNull
 private String lastName;
 @Column
-@NotNull
 private String phone;
 
-@ManyToOne
-@JoinColumn(name = "id_company", nullable = false)
+@ManyToOne(fetch = FetchType.EAGER)
+@JoinColumn(name = "companies_id", nullable = false)
 private Company company;
 
     public Company getCompany() {
@@ -49,7 +45,7 @@ private Company company;
     }
 
     public void setFirstName(String firstName) {
-        firstName = firstName;
+        this.firstName = firstName;
     }
 
     public String getlastName() {
@@ -57,7 +53,7 @@ private Company company;
     }
 
     public void setlastName(String lastName) {
-        lastName = lastName;
+        this.lastName = lastName;
     }
 
     public String getPhone() {
