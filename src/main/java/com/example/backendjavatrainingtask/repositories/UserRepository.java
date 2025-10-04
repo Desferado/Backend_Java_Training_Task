@@ -10,9 +10,8 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     default void deleteUserById(Long id) {
     }
-    default User save(User user){
-        return user;
-    }
+
+
     User findUserById(Long id);
     @Query("SELECT u FROM User u WHERE u.firstName = ?1 AND u.lastName = ?2")
     Optional<User> findUserByFirstNameAndLastName(String firstName, String lastName);

@@ -1,14 +1,17 @@
 package com.example.backendjavatrainingtask.models;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.List;
 import java.util.Objects;
 
 @Entity
 @Table(name = "companies")
-@NoArgsConstructor
+@Setter
+@Getter
 public class Company {
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,37 +24,6 @@ private Long budget;
 @OneToMany (mappedBy = "id",cascade = CascadeType.ALL)
 private List<User> userList;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Long getBudget() {
-        return budget;
-    }
-
-    public void setBudget(Long budget) {
-        this.budget = budget;
-    }
-
-    public List<User> getUserList() {
-        return userList;
-    }
-
-    public void setUserList(List<User> userList) {
-        this.userList = userList;
-    }
 
     @Override
     public boolean equals(Object o) {
@@ -68,11 +40,21 @@ private List<User> userList;
 
     @Override
     public String toString() {
-        return "Company{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", budget=" + budget +
-                ", userList=" + userList +
-                '}';
+        return "class Company {\n" +
+                "    id: " + toIndentedString(id) + "\n" +
+                "    name: " + toIndentedString(name) + "\n" +
+                "    budget: " + toIndentedString(budget) + "\n" +
+                "}";
+    }
+
+    /**
+     * Convert the given object to string with each line indented by 4 spaces
+     * (except the first line).
+     */
+    private String toIndentedString(Object o) {
+        if (o == null) {
+            return "null";
+        }
+        return o.toString().replace("\n", "\n    ");
     }
 }

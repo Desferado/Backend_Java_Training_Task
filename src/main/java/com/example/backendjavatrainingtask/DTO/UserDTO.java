@@ -2,25 +2,20 @@ package com.example.backendjavatrainingtask.DTO;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.annotations.ApiModelProperty;
-import jakarta.validation.constraints.NotNull;
 
 import java.util.Objects;
 
 public class UserDTO {
         @JsonProperty("id")
-        @NotNull
         private Long id;
 
         @JsonProperty("firstName")
-        @NotNull
         private String firstName;
 
         @JsonProperty("lastName")
-        @NotNull
         private String lastName;
 
         @JsonProperty("phone")
-        @NotNull
         private String phone;
 
         public UserDTO id(Long id) {
@@ -123,14 +118,12 @@ public class UserDTO {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("class User {\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
-        sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
-        sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
-        sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
-        sb.append("}");
-        return sb.toString();
+        return "class User {\n" +
+                "    id: " + toIndentedString(id) + "\n" +
+                "    firstName: " + toIndentedString(firstName) + "\n" +
+                "    lastName: " + toIndentedString(lastName) + "\n" +
+                "    phone: " + toIndentedString(phone) + "\n" +
+                "}";
     }
 
         /**

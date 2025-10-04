@@ -11,8 +11,9 @@ import org.springframework.stereotype.Component;
 @Component
 public interface CompanyMapper {
     CompanyMapper INSTANCE = Mappers.getMapper(CompanyMapper.class);
-
+    @Mapping(target = "id", ignore = true)
      Company CompanyDTOToCompany(CompanyDTO companyDTO);
+
     CompanyDTO toCompanyDTO(Company company);
 
 }

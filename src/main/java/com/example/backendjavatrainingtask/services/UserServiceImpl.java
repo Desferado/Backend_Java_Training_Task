@@ -49,10 +49,10 @@ public class UserServiceImpl implements UserServiceInterface{
         }
     }
 
-
     @Override
     public UserDTO createUserDTO (UserDTO userDTO) {
-      User user = userRepository.save(UserMapper.INSTANCE.UserDTOToUser(userDTO));
+      User user = UserMapper.INSTANCE.UserDTOToUser(userDTO);
+      userRepository.save(user);
         return UserMapper.INSTANCE.toUserDTO(user);
     }
     @Override
