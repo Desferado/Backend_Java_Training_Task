@@ -4,5 +4,3 @@ create table if not exists companies (  -- Таблица: Компании
                                      budget bigint        -- бюджет компании
 );
 
-    ALTER TABLE users
-         RENAME COLUMN secondname TO lastname;
