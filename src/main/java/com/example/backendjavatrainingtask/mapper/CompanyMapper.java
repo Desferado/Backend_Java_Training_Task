@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 public interface CompanyMapper {
     CompanyMapper INSTANCE = Mappers.getMapper(CompanyMapper.class);
     @Mapping(target = "id", ignore = true)
+    @Mapping(source = "name", target = "name")
      Company CompanyDTOToCompany(CompanyDTO companyDTO);
 
     CompanyDTO toCompanyDTO(Company company);

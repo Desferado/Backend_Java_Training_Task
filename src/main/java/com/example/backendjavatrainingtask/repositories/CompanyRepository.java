@@ -12,5 +12,4 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
     Optional<Company> findCompanyByName(String name);
 
 
-    void deleteCompanyById(Long id);
 }

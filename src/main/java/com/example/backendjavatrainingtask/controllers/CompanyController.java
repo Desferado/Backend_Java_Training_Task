@@ -123,8 +123,11 @@ public class CompanyController {
                     )
             })
     @PatchMapping
-    public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(@RequestBody CompanyDTO newCompany) {
-        Optional<CompanyDTO> company = companyService.updateCompanyDTO(newCompany);
+    public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(
+            @Parameter (description = "Изменение компании с данным id")
+            @RequestParam (required = false, name = "номер компании") Long id,
+            @RequestBody CompanyDTO newCompanyDTO) {
+        Optional<CompanyDTO> company = companyService.updateCompanyDTO(id, newCompanyDTO);
         if (company.isEmpty()) {
             return ResponseEntity.notFound().build();
         } else {

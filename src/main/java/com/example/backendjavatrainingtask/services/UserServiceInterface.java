@@ -2,8 +2,6 @@ package com.example.backendjavatrainingtask.services;
 
 import com.example.backendjavatrainingtask.DTO.CompanyDTO;
 import com.example.backendjavatrainingtask.DTO.UserDTO;
-import com.example.backendjavatrainingtask.models.Company;
-import com.example.backendjavatrainingtask.models.User;
 
 
 import java.util.List;
@@ -14,7 +12,7 @@ public interface UserServiceInterface {
     default UserDTO createUserDTO(UserDTO userDTO) {
         return userDTO;
     }
-   default UserDTO updateUserDTO(UserDTO newUserDTO) {
+   default UserDTO updateUserDTO(Long id, UserDTO newUserDTO) {
     return newUserDTO; }
 
     default Optional<UserDTO> deleteUserDTOById(Long id) {

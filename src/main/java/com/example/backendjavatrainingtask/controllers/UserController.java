@@ -91,8 +91,11 @@ public class UserController {
                         @ApiResponse(responseCode = "500", description = "Ошибка на стороне сервера")
                 })
         @PatchMapping
-        public ResponseEntity <UserDTO> updateUserDTO(@RequestBody UserDTO newUser) {
-            UserDTO userDTO = userService.updateUserDTO(newUser);
+        public ResponseEntity <UserDTO> updateUserDTO(
+                @Parameter (description = "Изменение пользователя с данным id")
+                @RequestParam (required = false, name = "номер пользователя") Long id,
+                @RequestBody UserDTO newUserDTO) {
+            UserDTO userDTO = userService.updateUserDTO(id,newUserDTO);
             if (userDTO == null) {
                 return ResponseEntity.notFound().build();
             } else {
