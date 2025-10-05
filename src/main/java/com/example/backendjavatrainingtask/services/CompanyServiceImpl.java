@@ -5,8 +5,8 @@ import com.example.backendjavatrainingtask.DTO.UserDTO;
 import com.example.backendjavatrainingtask.mapper.CompanyMapper;
 import com.example.backendjavatrainingtask.mapper.UserMapper;
 import com.example.backendjavatrainingtask.models.Company;
-import com.example.backendjavatrainingtask.models.User;
 import com.example.backendjavatrainingtask.repositories.CompanyRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -59,12 +59,16 @@ public class CompanyServiceImpl implements CompanyServiceInterface{
     }
 
     @Override
-    public Optional<CompanyDTO> updateCompanyDTO(CompanyDTO companyDTO) {
-        if (findCompanyDTOById(companyDTO.getId()) == null) {
-            return Optional.empty();
-        } else {
-            return createCompanyDTO(companyDTO);
+    public Optional<CompanyDTO> updateCompanyDTO(Long id, CompanyDTO updatedCompanyDTO) {
+        Optional<Company> existingCompanyOpt = companyRepository.findById(id);
+        if (existingCompanyOpt.isEmpty()) {
+            throw new EntityNotFoundException("Пользователь с ID " + id + " не найден");
         }
+        Company existingCompany = existingCompanyOpt.get();
+        existingCompany.setName(updatedCompanyDTO.getName());
+        existingCompany.setBudget(updatedCompanyDTO.getBudget());
+        companyRepository.save(existingCompany);
+        return Optional.ofNullable(CompanyMapper.INSTANCE.toCompanyDTO(existingCompany));
     }
     @Override
     public CompanyDTO deleteCompanyDTOById(Long id) {
@@ -72,7 +76,7 @@ public class CompanyServiceImpl implements CompanyServiceInterface{
         if (companyDTO == null) {
             return null;
         } else {
-            companyRepository.deleteCompanyById(id);
+            companyRepository.deleteById(id);
             return companyDTO;
         }
     }

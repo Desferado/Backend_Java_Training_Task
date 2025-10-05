@@ -47,7 +47,9 @@ public class CompanyDTO {
      */
     @ApiModelProperty(value = "название компании")
 
-
+    public String getName() {
+        return name;
+    }
     public String name() {
         return name;
     }

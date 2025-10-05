@@ -83,7 +83,7 @@ public class CompanyController {
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
     @GetMapping("/Name/{name}")
-    public ResponseEntity<Optional<List<UserDTO>>> getListUsersByCompanyName(
+    public ResponseEntity<Optional<List<UserDTO>>> getListUsersByNameCompany(
             @Parameter(description = "Название компании")
             @PathVariable String name) {
         Optional<List<UserDTO>> userList = companyService.findUsersByNameCompany(name);
@@ -123,8 +123,11 @@ public class CompanyController {
                     )
             })
     @PatchMapping
-    public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(@RequestBody CompanyDTO newCompany) {
-        Optional<CompanyDTO> company = companyService.updateCompanyDTO(newCompany);
+    public ResponseEntity<Optional<CompanyDTO>> updateCompanyDTO(
+            @Parameter (description = "Изменение компании с данным id")
+            @RequestParam (required = false, name = "номер компании") Long id,
+            @RequestBody CompanyDTO newCompanyDTO) {
+        Optional<CompanyDTO> company = companyService.updateCompanyDTO(id, newCompanyDTO);
         if (company.isEmpty()) {
             return ResponseEntity.notFound().build();
         } else {
