@@ -83,7 +83,7 @@ public class CompanyController {
                     @ApiResponse(responseCode = "404", description = "Компания не найдена")
             })
     @GetMapping("/Name/{name}")
-    public ResponseEntity<Optional<List<UserDTO>>> getListUsersByCompanyName(
+    public ResponseEntity<Optional<List<UserDTO>>> getListUsersByNameCompany(
             @Parameter(description = "Название компании")
             @PathVariable String name) {
         Optional<List<UserDTO>> userList = companyService.findUsersByNameCompany(name);
