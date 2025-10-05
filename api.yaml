@@ -144,7 +144,7 @@ paths:
       tags:
         - Объявления
       summary: 'Получение списка пользователей компании по ее названию'
-      operationId: getListUsersByCompanyName
+      operationId: getListUsersByNameCompany
       requestBody:
         content:
           application/json:
